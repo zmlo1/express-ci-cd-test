@@ -1,0 +1,10 @@
+services:
+  web:
+    image: ${IMAGE_NAME:-ghcr.io/yourname/express-ci-cd-test}:latest
+    # 如果你想本地直接构建运行，取消下一行注释并注释掉 image 行：
+    # build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    restart: unless-stopped
